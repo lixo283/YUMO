@@ -1,0 +1,150 @@
+.message {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 24px;
+}
+
+.content {
+  background: #102f25;
+  outline: none;
+}
+
+.content h2, .footer h2 {
+  font: 400 clamp(44px, 5vw, 78px)/1.15 var(--font-heading);
+}
+
+.content h2 em {
+  color: var(--color-accent);
+  font: italic 500 1.15em/1 var(--font-decorative);
+}
+
+.dock, .footer {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+  padding-inline: max(5%, (100% - 1320px) / 2);
+  background: var(--color-dark);
+}
+
+.dock {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dock a, .footer a {
+  text-decoration: none;
+}
+
+.dock a:hover, .footer a:hover, .footer summary:hover {
+  color: var(--color-accent);
+}
+
+.dock button, .pair button, .message button {
+  padding: 12px 24px;
+  min-height: 46px;
+  color: var(--color-dark);
+  background: var(--color-primary);
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.dock button {
+  margin-left: auto;
+}
+
+.dock button:hover, .pair button:hover, .message button:hover {
+  background: var(--color-accent);
+}
+
+.pair, .footer {
+  padding-block: clamp(56px, 8vw, 144px);
+  scroll-margin-top: 80px;
+}
+
+.pair {
+  background: linear-gradient(90deg, #04180f99, transparent 56%),
+    url('../../assets/images/dinner-for-two.webp') center / cover;
+  padding-inline: max(6%, (100% - 1280px) / 2);
+  min-height: 40vw;
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 28px;
+}
+
+.pair p {
+  max-width: min(32vw, 355px);
+  font-size: clamp(16px, 1.3vw, 21px);
+}
+
+.footer {
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.footer h2 {
+  margin-bottom: 24px;
+  font-size: clamp(32px, 3.5vw, 52px);
+}
+
+.footer section {
+  width: min(50%, 640px);
+}
+
+.footer details {
+  padding-block: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.footer summary {
+  cursor: pointer;
+}
+
+.footer p {
+  margin-top: 16px;
+  color: var(--color-secondary);
+}
+
+@media (max-width: 760px) {
+  .dock {
+    gap: 12px;
+    font-size: 14px;
+    padding-block: 10px;
+  }
+
+  .dock a:not(:first-child) {
+    display: none;
+  }
+
+  .dock button {
+    padding-inline: 16px;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 44px;
+  }
+
+  .footer section {
+    width: 100%;
+  }
+
+  .pair {
+    gap: 18px;
+    padding-bottom: 57vw;
+    background: linear-gradient(#173328 45%, transparent 64%),
+      #173328 url('../../assets/images/dinner-for-two.webp') right bottom / auto 60vw no-repeat;
+  }
+
+  .pair p {
+    max-width: 380px;
+  }
+}

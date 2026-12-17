@@ -1,3 +1,5 @@
+import HomePage from './pages/HomePage/HomePage'
+
 export default function App() {
-  return <h1>YUMO</h1>
+  return <HomePage />
 }
