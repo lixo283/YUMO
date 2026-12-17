@@ -1,0 +1,103 @@
+{
+  "data": [
+    {
+      "id": "tonkotsu-ramen",
+      "title": "Рамен тонкоцу",
+      "category": "Горячее",
+      "weight": "550 г",
+      "price": 690,
+      "description": "Пшеничная лапша, свинина тясю, маринованное яйцо и зелёный лук в наваристом бульоне.",
+      "image_url": "tonkotsu-ramen.jpg"
+    },
+    {
+      "id": "yuzu-tea",
+      "title": "Чай с юдзу",
+      "category": "Напитки",
+      "weight": "350 мл",
+      "price": 290,
+      "description": "Зелёный чай, юдзу, мандарин и свежая мята. Подаём со льдом.",
+      "image_url": "yuzu-tea.jpg"
+    },
+    {
+      "id": "pork-bao",
+      "title": "Бао со свининой",
+      "category": "Закуски",
+      "weight": "230 г",
+      "price": 480,
+      "description": "Паровые булочки со свининой, свежим огурцом и соусом хойсин.",
+      "image_url": "pork-bao.jpg"
+    },
+    {
+      "id": "chicken-yakitori",
+      "title": "Якитори из курицы",
+      "category": "Горячее",
+      "weight": "170 г",
+      "price": 390,
+      "description": "Куриные шашлычки на углях со сладковатым соусом тарэ и зелёным луком.",
+      "image_url": "chicken-yakitori.jpg"
+    },
+    {
+      "id": "tuna-tataki",
+      "title": "Татаки из тунца",
+      "category": "Закуски",
+      "weight": "160 г",
+      "price": 720,
+      "description": "Быстро обжаренный тунец в кунжуте с цитрусовым соусом понзу.",
+      "image_url": "tuna-tataki.jpg"
+    },
+    {
+      "id": "matcha-ice-cream",
+      "title": "Мороженое матча",
+      "category": "Десерты",
+      "weight": "130 г",
+      "price": 320,
+      "description": "Сливочное мороженое с японским зелёным чаем матча и свежей малиной.",
+      "image_url": "matcha-ice-cream.jpg"
+    },
+    {
+      "id": "shrimp-udon",
+      "title": "Удон с креветками",
+      "category": "Горячее",
+      "weight": "360 г",
+      "price": 590,
+      "description": "Толстая пшеничная лапша, креветки, сладкий перец и кунжут в соевом соусе.",
+      "image_url": "shrimp-udon.jpg"
+    },
+    {
+      "id": "teriyaki-salmon",
+      "title": "Лосось терияки",
+      "category": "Горячее",
+      "weight": "260 г",
+      "price": 840,
+      "description": "Филе лосося с глазурью терияки, зелёным луком и кунжутом.",
+      "image_url": "teriyaki-salmon.jpg"
+    },
+    {
+      "id": "mango-sticky-rice",
+      "title": "Манго с рисом",
+      "category": "Десерты",
+      "weight": "220 г",
+      "price": 350,
+      "description": "Спелое манго с клейким рисом и тёплым кокосовым молоком.",
+      "image_url": "mango-sticky-rice.jpg"
+    },
+    {
+      "id": "chicken-gyoza",
+      "title": "Гёдза с курицей",
+      "category": "Закуски",
+      "weight": "190 г",
+      "price": 420,
+      "description": "Японские пельмени с курицей, пекинской капустой и имбирём. Обжариваем до золотистой корочки.",
+      "image_url": "chicken-gyoza.jpg"
+    },
+    {
+      "id": "salmon-nigiri",
+      "title": "Нигири с лососем",
+      "category": "Закуски",
+      "weight": "150 г",
+      "price": 470,
+      "description": "Три нигири с лососем. Подаём с маринованным имбирём и васаби.",
+      "image_url": "salmon-nigiri.jpg"
+    }
+  ]
+}
