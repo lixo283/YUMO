@@ -7,11 +7,10 @@ import { formatPrice, getMenu } from '../../services/menu'
 import logo from '../../assets/images/logo-cream.svg'
 import styles from './HomePage.module.css'
 
-export default function HomePage() {
+export default function HomePage({ quantities, setQuantities }) {
   const [dishes, setDishes] = useState(null)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
-  const [quantities, setQuantities] = useState({})
   const cart = useRef(null)
 
   useEffect(() => {

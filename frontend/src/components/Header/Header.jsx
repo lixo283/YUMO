@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
+import { Link } from 'react-router'
 import logo from '../../assets/images/logo-cream.svg'
 import styles from './Header.module.css'
 
-export default function Header({ cartCount = 0, onLogin, onCart }) {
+export default function Header({ cartCount = 0, onCart }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef(null)
 
@@ -39,19 +40,15 @@ export default function Header({ cartCount = 0, onLogin, onCart }) {
           />
 
           <div id="header-links" className={styles.links}>
-            <a className={styles.menu} href="#catalog" onClick={() => setMenuOpen(false)}>
+            <a href="#catalog" onClick={() => setMenuOpen(false)}>
               Всё меню
             </a>
-            <button
-              type="button"
-              disabled={!onLogin}
-              onClick={() => {
-                setMenuOpen(false)
-                onLogin()
-              }}
-            >
+            <Link to="/login" onClick={() => setMenuOpen(false)}>
               Войти
-            </button>
+            </Link>
+            <Link to="/register" onClick={() => setMenuOpen(false)}>
+              Регистрация
+            </Link>
           </div>
         </nav>
 
