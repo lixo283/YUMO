@@ -2,23 +2,52 @@ import { useState } from 'react'
 import { formatPrice } from '../../services/menu'
 import styles from './Catalog.module.css'
 
+function matchesCategory(dish, category) {
+  if (category === 'Популярное') return dish.isPopular
+  if (category === 'Новинки') return dish.isNew
+  return category === 'Все' || dish.category === category
+}
+
+function DrinkFilter({ label, positive, negative, value, onChange }) {
+  return (
+    <div role="group" aria-label={label}>
+      <button type="button" aria-pressed={value === false} onClick={() => onChange(value === false ? null : false)}>
+        {negative}
+      </button>
+      <button type="button" aria-pressed={value === true} onClick={() => onChange(value === true ? null : true)}>
+        {positive}
+      </button>
+    </div>
+  )
+}
+
 export default function Catalog({ dishes, quantities, onAdd }) {
   const [category, setCategory] = useState('Все')
+  const [alcoholic, setAlcoholic] = useState(null)
+  const [signature, setSignature] = useState(null)
   const [search, setSearch] = useState('')
   const [min, setMin] = useState('')
   const [max, setMax] = useState('')
 
-  const categories = ['Все', ...new Set(dishes.map((dish) => dish.category))]
+  const categories = ['Все', 'Популярное', 'Новинки', ...new Set(dishes.map((dish) => dish.category))]
   const query = search.trim().toLowerCase()
   const results = dishes.filter((dish) =>
-    (category === 'Все' || dish.category === category)
+    matchesCategory(dish, category)
+    && (alcoholic === null || dish.alcoholic === alcoholic)
+    && (signature === null || dish.signature === signature)
     && dish.title.toLowerCase().includes(query)
     && dish.price >= Number(min)
     && (!max || dish.price <= Number(max))
   )
 
+  function chooseCategory(name) {
+    setCategory(name)
+    setAlcoholic(null)
+    setSignature(null)
+  }
+
   function clearFilters() {
-    setCategory('Все')
+    chooseCategory('Все')
     setSearch('')
     setMin('')
     setMax('')
@@ -30,7 +59,7 @@ export default function Catalog({ dishes, quantities, onAdd }) {
       <div className={styles.filters}>
         <div className={styles.categories} role="group" aria-label="Категории блюд">
           {categories.map((name) => (
-            <button key={name} type="button" aria-pressed={name === category} onClick={() => setCategory(name)}>
+            <button key={name} type="button" aria-pressed={name === category} onClick={() => chooseCategory(name)}>
               {name}
             </button>
           ))}
@@ -45,12 +74,20 @@ export default function Catalog({ dishes, quantities, onAdd }) {
           <input type="number" min="0" placeholder="До ₽" aria-label="Цена до"
             value={max} onChange={(event) => setMax(event.target.value)} />
         </div>
+        {category === 'Напитки' && (
+          <div className={styles.drinks}>
+            <DrinkFilter label="Алкоголь" negative="Без алкоголя" positive="С алкоголем"
+              value={alcoholic} onChange={setAlcoholic} />
+            <DrinkFilter label="Рецептура" negative="Классика" positive="Авторские"
+              value={signature} onChange={setSignature} />
+          </div>
+        )}
       </div>
       <div className={styles.grid}>
         {results.map((dish) => (
           <article className={styles.card} key={dish.id}>
             <img src={dish.image} loading="lazy" width="354" height="354" alt={dish.title} />
-            <h3>{dish.title}</h3>
+            <h3>{dish.title}{dish.alcoholic && <sup className={styles.age}> 18+</sup>}</h3>
             <p>{dish.description}</p>
             <div className={styles.actions}>
               <strong>{formatPrice(dish.price)}</strong>

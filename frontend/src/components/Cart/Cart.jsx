@@ -11,11 +11,11 @@ export default function Cart({ ref, dishes, quantities, onChange }) {
         <h2 id="cart-title">Корзина</h2>
         <button type="button" aria-label="Закрыть корзину" onClick={() => ref.current.close()}>×</button>
       </div>
-      {items.map(({ id, title, image, price }) => (
+      {items.map(({ id, title, image, price, alcoholic }) => (
         <div key={id} className={styles.row}>
           <img src={image} alt="" width="62" height="62" />
           <div className={styles.title}>
-            <h3>{title}</h3>
+            <h3>{title}{alcoholic && ' 18+'}</h3>
             <span>{formatPrice(price)} за шт.</span>
           </div>
           <div className={styles.quantity}>
