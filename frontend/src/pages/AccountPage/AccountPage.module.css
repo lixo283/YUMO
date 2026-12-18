@@ -1,0 +1,44 @@
+.profile {
+  margin: 30px 0;
+}
+
+.profile dt {
+  margin-top: 18px;
+  color: var(--color-secondary);
+  font-size: 14px;
+}
+
+.profile dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.actions button {
+  padding: 12px 26px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.actions button:hover {
+  border-color: var(--color-accent);
+}
+
+.error {
+  margin-bottom: 16px;
+  color: var(--color-error);
+}

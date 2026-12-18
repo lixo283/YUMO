@@ -85,6 +85,26 @@
   display: none;
 }
 
+.error {
+  color: var(--color-error);
+}
+
+@media (min-width: 797px) {
+  .links {
+    position: relative;
+  }
+
+  .error {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: var(--color-dark);
+    font-size: 14px;
+  }
+}
+
 @media (max-width: 1000px) {
   .description {
     display: none;

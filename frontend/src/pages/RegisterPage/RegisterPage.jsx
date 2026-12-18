@@ -1,10 +1,11 @@
-import { Link } from 'react-router'
+import AuthForm from '../../components/AuthForm/AuthForm'
+import PaperScene from '../../components/PaperScene/PaperScene'
 
 export default function RegisterPage() {
   return (
     <>
-      <h1>Регистрация</h1>
-      <p>Уже есть аккаунт? <Link to="/login">Войти</Link></p>
+      <PaperScene />
+      <AuthForm registering />
     </>
   )
 }

@@ -1,9 +1,11 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router'
+import { useAuth } from '../../auth/AuthContext'
 import logo from '../../assets/images/logo-cream.svg'
 import styles from './Header.module.css'
 
 export default function Header({ cartCount = 0, onCart }) {
+  const { user, checking, sessionError, retry, signOut, loggingOut } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef(null)
 
@@ -43,12 +45,24 @@ export default function Header({ cartCount = 0, onCart }) {
             <a href="#catalog" onClick={() => setMenuOpen(false)}>
               Всё меню
             </a>
-            <Link to="/login" onClick={() => setMenuOpen(false)}>
-              Войти
-            </Link>
-            <Link to="/register" onClick={() => setMenuOpen(false)}>
-              Регистрация
-            </Link>
+            {checking ? <span role="status">Проверяем сессию…</span> : user ? (
+              <>
+                <Link to="/account">Личный кабинет</Link>
+                <button type="button" disabled={loggingOut} onClick={async () => {
+                  if (await signOut()) setMenuOpen(false)
+                }}>
+                  {loggingOut ? 'Выходим…' : 'Выйти'}
+                </button>
+              </>
+            ) : sessionError ? (
+              <button type="button" onClick={retry}>Повторить вход</button>
+            ) : (
+              <>
+                <Link to="/login">Войти</Link>
+                <Link to="/register">Регистрация</Link>
+              </>
+            )}
+            {sessionError && <span className={styles.error} role="alert">{sessionError}</span>}
           </div>
         </nav>
 

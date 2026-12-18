@@ -1,0 +1,100 @@
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: clamp(14px, 4vw, 52px);
+  background: var(--color-dark) url('../../assets/images/green-stone.webp') center / cover;
+}
+
+.card {
+  --inset: clamp(20px, 4vw, 44px);
+  width: min(100%, 700px);
+  min-width: 0;
+  padding: 0 var(--inset) var(--inset);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-dark);
+  color: var(--color-primary);
+  box-shadow: 0 24px 70px #02160f73;
+}
+
+dialog.card {
+  width: min(700px, 94vw);
+  max-width: 94vw;
+  max-height: 90svh;
+  overscroll-behavior: contain;
+}
+
+.card::backdrop {
+  background: #02160fbd;
+  backdrop-filter: blur(5px);
+}
+
+:global(body):has(dialog.card[open]) {
+  overflow: hidden;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 78px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-dark);
+}
+
+.back {
+  color: var(--color-accent);
+  text-underline-offset: 4px;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: inherit;
+  background: var(--color-surface);
+}
+
+.close::before {
+  content: '';
+  width: 21px;
+  height: 21px;
+  background: currentColor;
+  mask: url('../../assets/icons/x.svg') center / contain no-repeat;
+}
+
+.close:hover {
+  color: var(--color-accent);
+  border-color: currentColor;
+}
+
+.policy {
+  color: var(--color-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.policy :is(h2, h3) {
+  color: var(--color-primary);
+  font: 700 17px/1.35 var(--font-primary);
+  margin: 20px 0 6px;
+}
+
+.policy .title {
+  margin: 26px 0 14px;
+  font: 400 clamp(22px, 6.4vw, 38px)/1.24 var(--font-heading);
+  letter-spacing: -.025em;
+  color: var(--color-primary);
+  text-wrap: balance;
+}
+
+.intro {
+  color: var(--color-accent);
+}
