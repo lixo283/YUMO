@@ -98,10 +98,6 @@ export default function HomePage({ quantities, setQuantities }) {
         <section>
           <h2>Доставка</h2>
           <details>
-            <summary>Когда можно заказать?</summary>
-            <p>Принимаем заказы ежедневно с 11:00 до 22:00.</p>
-          </details>
-          <details>
             <summary>Сколько стоит доставка?</summary>
             <p>Доставка стоит 150 ₽. Заказы от 1 200 ₽ привезём бесплатно.</p>
           </details>
@@ -110,7 +106,9 @@ export default function HomePage({ quantities, setQuantities }) {
             <p>Бульон привезём отдельно. Перед едой перелей его в миску с лапшой и добавь начинку.</p>
           </details>
         </section>
-        <a href="#top">Наверх ↑</a>
+        <p className={styles.hours}>
+          Ежедневно <span>с <time>11:00</time> до <time>22:00</time></span>
+        </p>
       </footer>
 
       <Cart ref={cart} dishes={dishes} quantities={quantities} onChange={setQuantity} />

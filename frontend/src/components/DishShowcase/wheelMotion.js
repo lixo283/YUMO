@@ -109,6 +109,7 @@ export function mountWheel({ canvas, track, backdrops, dishes, onSelect }) {
   function readScroll() {
     if (reduced.matches || dragging || count < 2) return
     const bounds = track.getBoundingClientRect()
+    if (bounds.bottom <= 0) return
     const range = bounds.height - canvas.clientHeight
     const nextStep = getScrollStep(-bounds.top, range, count)
     if (scrollStep === nextStep) return
@@ -166,13 +167,12 @@ export function mountWheel({ canvas, track, backdrops, dishes, onSelect }) {
     requestFrame()
   }
 
-  const step = (delta) => select(Math.round(goal) + delta)
   function keyDown(event) {
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) return
     if (event.target !== document.body && !track.contains(event.target)) return
     if (canvas.getBoundingClientRect().bottom < canvas.clientHeight / 2) return
     event.preventDefault()
-    step(event.key === 'ArrowRight' ? 1 : -1)
+    select(Math.round(goal) + (event.key === 'ArrowRight' ? 1 : -1))
   }
 
   const observer = new ResizeObserver(resize)
@@ -187,13 +187,10 @@ export function mountWheel({ canvas, track, backdrops, dishes, onSelect }) {
   reduced.addEventListener('change', resize, { signal })
   resize()
 
-  return {
-    step,
-    destroy() {
-      controller.abort()
-      observer.disconnect()
-      clearTimeout(idleTimer)
-      cancelAnimationFrame(frame)
-    },
+  return () => {
+    controller.abort()
+    observer.disconnect()
+    clearTimeout(idleTimer)
+    cancelAnimationFrame(frame)
   }
 }

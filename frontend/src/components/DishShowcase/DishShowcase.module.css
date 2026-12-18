@@ -3,7 +3,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .track:has(.controls)::after {
+  .track[data-rotating="true"]::after {
     content: '';
     display: block;
     height: min(54svh, 540px);
@@ -56,7 +56,7 @@
   position: absolute;
   width: min(42vw, 75svh);
   aspect-ratio: 1;
-  left: 53.5%;
+  left: 54%;
   top: 50%;
   transform: translate(-50%, -50%);
   opacity: 0;
@@ -70,8 +70,8 @@
 .theme::before {
   content: '';
   position: absolute;
-  inset: 12%;
-  background: url('../../assets/images/dish-engravings.webp') var(--position) / 300% 400%;
+  inset: 13%;
+  background: var(--sheet) var(--position) / 300% 400%;
   mask-image: linear-gradient(transparent, #000 4% 96%, transparent),
     linear-gradient(90deg, transparent, #000 4% 96%, transparent);
   mask-composite: intersect;
@@ -116,7 +116,7 @@
 }
 
 .title[data-long="true"] {
-  font-size: calc(var(--size) * 0.8);
+  font-size: calc(var(--size) * 0.75);
 }
 
 .title em {
@@ -125,6 +125,10 @@
   font: italic 500 calc(var(--size) * 0.92)/1 var(--font-decorative);
   color: var(--color-accent);
   letter-spacing: -0.02em;
+}
+
+.title em[data-long="true"] {
+  font-size: calc(var(--size) * 0.84);
 }
 
 .meta {
@@ -159,56 +163,32 @@
   background: var(--color-accent);
 }
 
-.bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: absolute;
-  bottom: 6%;
-  left: 5%;
-  width: 39%;
-  color: var(--color-accent);
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.skip, .controls, .controls button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+.age {
+  font: 700 clamp(13px, 0.28em, 24px)/1 var(--font-primary);
+  vertical-align: super;
+  white-space: pre;
+  letter-spacing: normal;
 }
 
 .skip {
+  position: absolute;
+  bottom: 6%;
+  left: 5%;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   min-height: 44px;
+  color: var(--color-accent);
+  font-size: 15px;
+  font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.controls button {
-  width: 44px;
-  height: 44px;
-  border: 1px solid #eac78570;
-  border-radius: 50%;
-  background: var(--color-dark);
-  color: inherit;
-}
-
-.skip:hover, .controls button:hover {
+.skip:hover {
   color: var(--color-primary);
-  border-color: currentColor;
 }
 
-.controls {
-  font-variant-numeric: tabular-nums;
-}
-
-.line {
-  width: 28px;
-  height: 1px;
-  background-color: currentColor;
-}
-
-.controls button::before,
 .skip::before,
 .add::after {
   content: '';
@@ -220,18 +200,12 @@
 
 .add::after { --icon: url('../../assets/icons/plus.svg'); }
 .skip::before { --icon: url('../../assets/icons/arrow-down.svg'); }
-.controls button:first-child { --icon: url('../../assets/icons/arrow-left.svg'); }
-.controls button:last-child { --icon: url('../../assets/icons/arrow-right.svg'); }
 
 @media (max-width: 960px), (max-aspect-ratio: 1/1) {
-  .bottom {
+  .skip {
     left: var(--axis);
     transform: translateX(-50%);
-    flex-direction: column-reverse;
-    width: auto;
     bottom: 3%;
-    gap: 6px;
-    white-space: nowrap;
   }
 }
 
@@ -249,18 +223,35 @@
 
   .feature {
     top: 54%;
+    text-shadow: 0 2px 6px #001c16;
+  }
+
+  .feature::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -12% -25%;
+    background: radial-gradient(ellipse at 50% 41%, #00140db3 10%, #000f0c70 36%, transparent 68%);
   }
 
   .theme {
-    top: 24%;
-    left: 24%;
-    width: min(57vw, 32svh);
+    left: 33%;
+    width: min(112vw, 66svh);
+  }
+
+  .theme::before {
+    opacity: 0.39;
+  }
+
+  .theme::after {
+    opacity: 0.13;
   }
 
   .backdrops::before {
     width: 150%;
-    top: 15%;
+    top: 33%;
     left: -27%;
+    opacity: 0.18;
   }
 
   .details::before, .details::after {
@@ -290,24 +281,15 @@
     padding-inline: 14px;
   }
 
-  .bottom {
+  .skip {
     bottom: 5%;
     font-size: 14px;
-  }
-
-  .controls {
-    gap: 7px;
-  }
-
-  .line {
-    width: 16px;
   }
 }
 
 @media (max-height: 660px) {
-  .bottom {
+  .skip {
     bottom: 1%;
-    gap: 0;
   }
 
   .feature {
@@ -329,24 +311,12 @@
     min-height: 320px;
   }
 
-  .details::before, .details::after, .line {
+  .details::before, .details::after {
     display: none;
   }
 
-  .bottom {
-    flex-direction: row;
-    justify-content: center;
-    gap: 20px;
-    width: auto;
+  .skip {
     font-size: 13px;
-  }
-
-  .controls {
-    gap: 5px;
-  }
-
-  .controls span {
-    display: none;
   }
 
   .add {
@@ -354,12 +324,6 @@
     min-width: 160px;
     padding: 8px 18px;
     font-size: 14px;
-  }
-}
-
-@media (max-width: 350px) {
-  .controls {
-    gap: 4px;
   }
 }
 

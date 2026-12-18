@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1120" fill="none" stroke="#EAC785" stroke-width="1.25">
+  <defs>
+    <path id="wave" d="M-120 0C-120 180 143 191 143 375S-126 603-94 758S-120 948-120 1120"/>
+    <g id="band">
+      <use href="#wave"/>
+      <use href="#wave" x="11"/>
+      <use href="#wave" x="22"/>
+      <use href="#wave" x="33"/>
+    </g>
+  </defs>
+  <use href="#band"/>
+  <use href="#band" x="44"/>
+  <use href="#band" x="88"/>
+  <use href="#band" x="132"/>
+</svg>
