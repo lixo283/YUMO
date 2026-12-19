@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../../auth/AuthContext'
 import { register } from '../../services/auth'
-import { normalizeCredentials, validateCredentials } from '../../services/authValidation'
+import { normalizeCredentials, validateCredentials } from '../../../../shared/authValidation.mjs'
 import styles from './AuthForm.module.css'
 
 function formatPhone(value) {
@@ -47,8 +47,10 @@ export default function AuthForm({ registering = false }) {
   useEffect(() => () => request.current?.abort(), [])
 
   if (user) {
-    const showProfile = state?.fromAccount || user.role !== 'client'
-    return <Navigate to={showProfile ? '/account' : '/'} replace />
+    const back = state?.returnTo
+    const destination = user.role === 'client' && ['/checkout', '/account/orders', '/account/profile'].includes(back)
+      ? back : '/account'
+    return <Navigate to={destination} replace />
   }
 
   function onChange(event) {
@@ -78,7 +80,7 @@ export default function AuthForm({ registering = false }) {
     try {
       if (registering) {
         await register(fields, signal)
-        if (!signal.aborted) navigate('/login', { replace: true, state: { registeredEmail: email } })
+        if (!signal.aborted) navigate('/login', { replace: true, state: { registeredEmail: email, returnTo: state?.returnTo } })
       } else {
         await signIn({ email, password }, signal)
       }
@@ -134,8 +136,8 @@ export default function AuthForm({ registering = false }) {
         </button>
       </form>
       <p className={styles.switch}>
-        {registering ? <>Уже есть аккаунт? <Link to="/login">Войти</Link></>
-          : <>Нет аккаунта? <Link to="/register">Зарегистрироваться</Link></>}
+        {registering ? <>Уже есть аккаунт? <Link to="/login" state={{ returnTo: state?.returnTo }}>Войти</Link></>
+          : <>Нет аккаунта? <Link to="/register" state={{ returnTo: state?.returnTo }}>Зарегистрироваться</Link></>}
       </p>
       <p className={styles.privacy}>
         <Link to="/privacy" state={{ background: location }} aria-haspopup="dialog">

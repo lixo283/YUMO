@@ -1,23 +1,44 @@
+import { request, secured } from './http'
+import fallback from '../assets/images/mark-cream.svg'
+
 const photos = import.meta.glob('../assets/images/dishes/*.jpg', {
   eager: true,
   import: 'default',
 })
 
-export async function getMenu(signal) {
-  const response = await fetch(`${import.meta.env.BASE_URL}menu.json`, { signal })
-  if (!response.ok) throw new Error(`Меню недоступно (HTTP ${response.status})`)
+export const photoNames = Object.keys(photos).map(path => path.split('/').pop())
 
-  const { data } = await response.json()
-  return data.map((dish) => ({
-    ...dish,
-    image: photos[`../assets/images/dishes/${dish.image_url}`] ?? dish.image_url,
-  }))
+export function photoUrl(value) {
+  return photos[`../assets/images/dishes/${value}`] ?? (/^https?:\/\/|^\/(?!\/)/i.test(value) ? value : fallback)
 }
+
+function withPhoto(dish) {
+  return { ...dish, image: photoUrl(dish.image_url) }
+}
+
+async function listProducts(fetchPage, signal) {
+  const products = []
+  for (let page = 1; ; page++) {
+    const { data, meta } = await fetchPage(`/products?limit=100&page=${page}`, { signal })
+    if (!Array.isArray(data)) throw new Error('Не удалось получить меню.')
+    products.push(...data.map(withPhoto))
+    if (!data.length || !Number.isFinite(meta?.total) || products.length >= meta.total) return products
+  }
+}
+
+export const getMenu = signal => listProducts(request, signal)
+export const getInventory = signal => listProducts(secured, signal)
+export const getDish = async (id, signal) => withPhoto(await request('/products/' + encodeURIComponent(id), { signal }))
+export const saveDish = (id, body) => secured('/admin/products' + (id ? '/' + encodeURIComponent(id) : ''), {
+  method: id ? 'PUT' : 'POST', body,
+})
+export const removeDish = id => secured('/admin/products/' + encodeURIComponent(id), { method: 'DELETE' })
 
 const rubles = new Intl.NumberFormat('ru-RU', {
   style: 'currency',
   currency: 'RUB',
-  maximumFractionDigits: 0,
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
 })
 
-export const formatPrice = (value) => rubles.format(value)
+export const formatPrice = value => rubles.format(value)

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import menu from '../public/menu.json' with { type: 'json' }
+import menu from '../../server/database/menu.json' with { type: 'json' }
 import { getBackdropMix, getScrollStep } from '../src/components/DishShowcase/wheelMotion.js'
 
 const count = menu.data.length

@@ -10,6 +10,15 @@ export default function AuthProvider({ children }) {
   const [loggingOut, setLoggingOut] = useState(false)
 
   useEffect(() => {
+    function expire() {
+      sessionStorage.removeItem('token')
+      setUser(null)
+    }
+    window.addEventListener('yumo:expired', expire)
+    return () => window.removeEventListener('yumo:expired', expire)
+  }, [])
+
+  useEffect(() => {
     const token = sessionStorage.getItem('token')
     if (!token) return
     const controller = new AbortController()
@@ -56,6 +65,7 @@ export default function AuthProvider({ children }) {
       setLoggingOut(false)
     }
     sessionStorage.removeItem('token')
+    window.dispatchEvent(new Event('yumo:logout'))
     setUser(null)
     return true
   }
