@@ -1,0 +1,56 @@
+.toolbar, .fields, .image, .products, .product {
+  display: grid;
+  align-items: center;
+  gap: 14px;
+}
+.toolbar {
+  grid-template-columns: minmax(140px, 360px) 174px 1fr;
+  margin-bottom: 24px;
+}
+.toolbar button { justify-self: end; }
+.products { gap: 10px; }
+.product {
+  border-radius: 18px;
+  padding: 12px 20px 12px 12px;
+  background: #14392e;
+  grid-template-columns: auto minmax(0, 1fr) minmax(85px, 12%) 112px auto;
+  border: 1px solid var(--color-border);
+  gap: clamp(12px, 1.6vw, 24px);
+}
+.product img, .image img { height: 78px; object-fit: cover; border-radius: 11px; }
+.product h2 { font-size: 17px; margin-bottom: 4px; }
+.product span { font-size: 14px; color: var(--color-error); }
+.product span[data-active="true"] { color: #a7e7b9; }
+.product button { flex: none; }
+.product button:last-child:hover { color: var(--color-error); }
+.fields { grid-template-columns: 1fr 1fr 1.45fr; }
+.checks, .checks label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 15px; }
+.checks label { gap: 7px; cursor: pointer; }
+.checks input { margin: 0; width: 18px; height: 18px; accent-color: var(--color-accent); }
+.image { grid-template-columns: 100px minmax(0, 1fr); }
+.image img { height: 100px; }
+.image i { width: 48px; height: 48px; justify-self: center; color: var(--color-accent); }
+.image input { margin-top: 8px; }
+
+@media (max-width: 1030px) {
+  .toolbar { grid-template-columns: minmax(0, 1fr) 150px auto; }
+  .product { grid-template-columns: auto 1fr auto; gap: 7px 12px; }
+  .product img { grid-row: span 2; align-self: stretch; height: 100%; }
+  .product span { grid-row: 2; grid-column: 2; }
+  .product strong { text-align: right; }
+}
+
+@media (max-width: 620px) {
+  .toolbar { grid-template-columns: 1fr 136px; gap: 10px; }
+  .toolbar button { grid-column: span 2; justify-self: stretch; }
+  .product { padding: 12px; grid-template-columns: 68px minmax(0, 1fr); }
+  .product img { grid-row: 1; height: 68px; }
+  .product strong { text-align: left; }
+  .product > div:last-child { grid-column: span 2; justify-self: end; }
+  .product h2 { font-size: 15px; }
+  .product span { justify-self: end; }
+  .fields { grid-template-columns: 1fr 1fr; }
+  .fields label:last-child { grid-column: span 2; }
+  .image { grid-template-columns: 62px minmax(0, 1fr); }
+  .image img { height: 62px; }
+}

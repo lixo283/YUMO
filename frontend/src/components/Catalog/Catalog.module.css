@@ -249,3 +249,22 @@
     font-size: 21px;
   }
 }
+
+.card .view {
+  border-radius: 18px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.view img { margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .view img { transition: transform .3s ease; }
+  .view:hover img { transform: scale(1.05); }
+}
+.detailImage { width: 100%; max-height: 38svh; object-fit: cover; border-radius: 18px; }
+.pages { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 40px; }
+.pages [aria-current] { background: var(--color-accent); color: var(--color-dark); }
+.card { overflow-wrap: anywhere; }
+.actions { flex-wrap: wrap; }

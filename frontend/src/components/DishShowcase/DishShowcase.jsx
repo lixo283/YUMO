@@ -43,17 +43,17 @@ export default function DishShowcase({ dishes, quantities, onAdd, children }) {
               </em>
             </h1>
             <p className={styles.meta}>
-              {dish.weight} <span>·</span> {formatPrice(dish.price)}
+              {dish.weight && <>{dish.weight} <span>·</span></>} {formatPrice(dish.price)}
             </p>
           </div>
-          <button
+          {onAdd && <button
             className={styles.add}
             type="button"
             onClick={() => onAdd(dish)}
             aria-label={`Добавить в корзину — ${dish.title}. В корзине: ${quantity}`}
           >
             {quantity ? `В корзине · ${quantity}` : 'В корзину'}
-          </button>
+          </button>}
         </section>
 
         <a className={styles.skip} href="#catalog">Ко всем блюдам</a>

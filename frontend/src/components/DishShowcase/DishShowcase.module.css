@@ -336,3 +336,6 @@
     from { opacity: 0.45; transform: translateY(5px); }
   }
 }
+
+.title { max-width: 39vw; overflow-wrap: anywhere; white-space: normal; }
+.title em { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding-bottom: .12em; }

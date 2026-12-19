@@ -217,3 +217,25 @@
     max-width: 380px;
   }
 }
+
+.dock a.account {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  min-width: 38px;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--color-accent);
+}
+
+.dock .account + button { margin-left: 0; }
+
+@media (max-width: 950px) {
+  .dock .account span { display: none; }
+}
+@media (max-width: 370px) {
+  .dock { gap: 6px; }
+  .dock img { width: 84px; }
+  .dock button { padding-inline: 12px; }
+}

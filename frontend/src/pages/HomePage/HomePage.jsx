@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router'
+import { useAuth } from '../../auth/AuthContext'
+import { Icon } from '../../components/Workspace/Workspace'
 import Header from '../../components/Header/Header'
 import DishShowcase from '../../components/DishShowcase/DishShowcase'
 import Cart from '../../components/Cart/Cart'
@@ -7,11 +10,14 @@ import { formatPrice, getMenu } from '../../services/menu'
 import logo from '../../assets/images/logo-cream.svg'
 import styles from './HomePage.module.css'
 
-export default function HomePage({ quantities, setQuantities }) {
+export default function HomePage({ cart }) {
   const [dishes, setDishes] = useState(null)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
-  const cart = useRef(null)
+  const dialog = useRef(null)
+  const { quantities, count: cartCount, add: addDish } = cart
+  const { user } = useAuth()
+  const shopping = !user || user.role === 'client'
 
   useEffect(() => {
     const controller = new AbortController()
@@ -43,40 +49,35 @@ export default function HomePage({ quantities, setQuantities }) {
             Обновить меню
           </button>
         )}
+        {(failed || dishes) && <Link to={user ? '/account' : '/login'}>{user ? 'Личный кабинет' : 'Войти'}</Link>}
       </main>
     )
   }
 
-  const cartCount = Object.values(quantities).reduce((sum, n) => sum + n, 0)
   const pair = dishes.filter(({ id }) => id === 'tonkotsu-ramen' || id === 'shrimp-udon')
-  const openCart = () => cart.current.showModal()
-
-  function addDish({ id }) {
-    setQuantities((current) => ({ ...current, [id]: (current[id] || 0) + 1 }))
-  }
-
-  function setQuantity(id, quantity) {
-    setQuantities((current) => ({ ...current, [id]: quantity }))
-  }
+  const openCart = () => dialog.current.showModal()
 
   return (
     <>
-      <DishShowcase dishes={dishes} quantities={quantities} onAdd={addDish}>
-        <Header cartCount={cartCount} onCart={openCart} />
+      <DishShowcase dishes={dishes} quantities={quantities} onAdd={shopping ? addDish : null}>
+        <Header cartCount={cartCount} onCart={shopping ? openCart : null} />
       </DishShowcase>
 
       <main id="catalog" tabIndex={-1} className={styles.content}>
         <nav className={styles.dock} aria-label="Разделы страницы">
           <a href="#top" aria-label="К началу страницы"><img src={logo} width="106" alt="YUMO" /></a>
           <a href="#catalog">Меню</a>
-          {pair.length === 2 && <a href="#pair">На двоих</a>}
+          {shopping && pair.length === 2 && <a href="#pair">На двоих</a>}
           <a href="#delivery">Доставка</a>
-          <button type="button" onClick={openCart}>Корзина · {cartCount}</button>
+          {user && <Link to="/account" className={styles.account} aria-label="В кабинет">
+            <Icon name="user" /><span>В кабинет</span>
+          </Link>}
+          {shopping && <button type="button" onClick={openCart}>Корзина · {cartCount}</button>}
         </nav>
 
-        <Catalog dishes={dishes} quantities={quantities} onAdd={addDish} />
+        <Catalog dishes={dishes} quantities={quantities} onAdd={shopping ? addDish : null} />
 
-        {pair.length === 2 && (
+        {shopping && pair.length === 2 && (
           <section id="pair" className={styles.pair} aria-labelledby="pair-title">
             <h2 id="pair-title">На <em>двоих</em></h2>
             <p>Рамен тонкоцу с пряной свининой и удон с креветками в одном заказе.</p>
@@ -111,7 +112,7 @@ export default function HomePage({ quantities, setQuantities }) {
         </p>
       </footer>
 
-      <Cart ref={cart} dishes={dishes} quantities={quantities} onChange={setQuantity} />
+      {shopping && <Cart ref={dialog} dishes={dishes} cart={cart} />}
     </>
   )
 }

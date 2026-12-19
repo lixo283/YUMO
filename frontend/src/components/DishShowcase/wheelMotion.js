@@ -169,6 +169,7 @@ export function mountWheel({ canvas, track, backdrops, dishes, onSelect }) {
 
   function keyDown(event) {
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) return
+    if (event.target.matches('input, textarea, select')) return
     if (event.target !== document.body && !track.contains(event.target)) return
     if (canvas.getBoundingClientRect().bottom < canvas.clientHeight / 2) return
     event.preventDefault()

@@ -66,15 +66,14 @@ export default function Header({ cartCount = 0, onCart }) {
           </div>
         </nav>
 
-        <button
+        {onCart && <button
           className={styles.cart}
           type="button"
           aria-label={`Корзина, товаров: ${cartCount}`}
-          disabled={!onCart}
           onClick={onCart}
         >
           <span>Корзина · </span>{cartCount}
-        </button>
+        </button>}
       </div>
     </header>
   )
