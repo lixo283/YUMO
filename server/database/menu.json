@@ -1,0 +1,245 @@
+{
+  "data": [
+    {
+      "id": "tonkotsu-ramen",
+      "title": "Рамен тонкоцу",
+      "category": "Горячее",
+      "weight": "550 г",
+      "price": 690,
+      "description": "Пшеничная лапша, свинина тясю, маринованное яйцо и зелёный лук в наваристом бульоне.",
+      "image_url": "tonkotsu-ramen.jpg",
+      "isPopular": true
+    },
+    {
+      "id": "yuzu-tea",
+      "title": "Чай с юдзу",
+      "category": "Напитки",
+      "weight": "350 мл",
+      "price": 290,
+      "description": "Зелёный чай, юдзу, мандарин и свежая мята. Подаём со льдом.",
+      "image_url": "yuzu-tea.jpg",
+      "alcoholic": false,
+      "signature": true,
+      "isPopular": true
+    },
+    {
+      "id": "pork-bao",
+      "title": "Бао со свининой",
+      "category": "Закуски",
+      "weight": "230 г",
+      "price": 480,
+      "description": "Паровые булочки со свининой, свежим огурцом и соусом хойсин.",
+      "image_url": "pork-bao.jpg",
+      "isPopular": true
+    },
+    {
+      "id": "tom-yum",
+      "title": "Том ям",
+      "category": "Горячее",
+      "weight": "420 г",
+      "price": 650,
+      "description": "Креветки, шампиньоны и помидоры черри в остром кокосовом бульоне с лемонграссом и лаймом.",
+      "image_url": "tom-yum.jpg",
+      "isNew": true
+    },
+    {
+      "id": "chicken-yakitori",
+      "title": "Якитори из курицы",
+      "category": "Горячее",
+      "weight": "170 г",
+      "price": 390,
+      "description": "Куриные шашлычки на углях со сладковатым соусом тарэ и зелёным луком.",
+      "image_url": "chicken-yakitori.jpg"
+    },
+    {
+      "id": "strawberry-matcha",
+      "title": "Матча с клубникой",
+      "category": "Напитки",
+      "weight": "350 мл",
+      "price": 390,
+      "description": "Клубничное пюре, холодное молоко и взбитая матча. Перемешай перед первым глотком.",
+      "image_url": "strawberry-matcha.jpg",
+      "alcoholic": false,
+      "signature": true,
+      "isNew": true
+    },
+    {
+      "id": "tuna-tataki",
+      "title": "Татаки из тунца",
+      "category": "Закуски",
+      "weight": "160 г",
+      "price": 720,
+      "description": "Быстро обжаренный тунец в кунжуте с цитрусовым соусом понзу.",
+      "image_url": "tuna-tataki.jpg",
+      "isPopular": true
+    },
+    {
+      "id": "matcha-ice-cream",
+      "title": "Мороженое матча",
+      "category": "Десерты",
+      "weight": "130 г",
+      "price": 320,
+      "description": "Сливочное мороженое с японским зелёным чаем матча и свежей малиной.",
+      "image_url": "matcha-ice-cream.jpg",
+      "isPopular": true
+    },
+    {
+      "id": "sakura-spritz",
+      "title": "Спритц «Сакура»",
+      "category": "Напитки",
+      "weight": "250 мл",
+      "price": 570,
+      "description": "Коктейль из игристого вина, сливового ликёра, сиропа сакуры и содовой со льдом.",
+      "image_url": "sakura-spritz.jpg",
+      "alcoholic": true,
+      "signature": true,
+      "isNew": true
+    },
+    {
+      "id": "shrimp-udon",
+      "title": "Удон с креветками",
+      "category": "Горячее",
+      "weight": "360 г",
+      "price": 590,
+      "description": "Толстая пшеничная лапша, креветки, сладкий перец и кунжут в соевом соусе.",
+      "image_url": "shrimp-udon.jpg",
+      "isPopular": true
+    },
+    {
+      "id": "takoyaki",
+      "title": "Такояки с осьминогом",
+      "category": "Закуски",
+      "weight": "180 г",
+      "price": 460,
+      "description": "Шесть шариков с осьминогом под соусом такояки, японским майонезом и стружкой тунца.",
+      "image_url": "takoyaki.jpg",
+      "isNew": true
+    },
+    {
+      "id": "pale-lager",
+      "title": "Лагер светлый",
+      "category": "Напитки",
+      "weight": "450 мл",
+      "price": 360,
+      "description": "Светлое пиво с солодовым ароматом и лёгкой хмелевой горчинкой.",
+      "image_url": "pale-lager.jpg",
+      "alcoholic": true,
+      "signature": false
+    },
+    {
+      "id": "teriyaki-salmon",
+      "title": "Лосось терияки",
+      "category": "Горячее",
+      "weight": "260 г",
+      "price": 840,
+      "description": "Филе лосося с глазурью терияки, зелёным луком и кунжутом.",
+      "image_url": "teriyaki-salmon.jpg",
+      "isPopular": true
+    },
+    {
+      "id": "philadelphia-rolls",
+      "title": "Роллы Филадельфия",
+      "category": "Закуски",
+      "weight": "240 г",
+      "price": 720,
+      "description": "Восемь роллов со свежим лососем, сливочным сыром и хрустящим огурцом.",
+      "image_url": "philadelphia-rolls.jpg",
+      "isNew": true
+    },
+    {
+      "id": "passionfruit-lemonade",
+      "title": "Лимонад маракуйя",
+      "category": "Напитки",
+      "weight": "400 мл",
+      "price": 330,
+      "description": "Мякоть маракуйи, сок лайма, свежая мята и газированная вода с колотым льдом.",
+      "image_url": "passionfruit-lemonade.jpg",
+      "alcoholic": false,
+      "signature": true,
+      "isNew": true
+    },
+    {
+      "id": "mango-sticky-rice",
+      "title": "Манго с рисом",
+      "category": "Десерты",
+      "weight": "220 г",
+      "price": 350,
+      "description": "Спелое манго с клейким рисом и тёплым кокосовым молоком.",
+      "image_url": "mango-sticky-rice.jpg"
+    },
+    {
+      "id": "junmai-sake",
+      "title": "Саке дзюнмай",
+      "category": "Напитки",
+      "weight": "100 мл",
+      "price": 480,
+      "description": "Классическое рисовое саке с мягким вкусом и сухим послевкусием. Подаём охлаждённым.",
+      "image_url": "junmai-sake.jpg",
+      "alcoholic": true,
+      "signature": false
+    },
+    {
+      "id": "chicken-gyoza",
+      "title": "Гёдза с курицей",
+      "category": "Закуски",
+      "weight": "190 г",
+      "price": 420,
+      "description": "Японские пельмени с курицей, пекинской капустой и имбирём. Обжариваем до золотистой корочки.",
+      "image_url": "chicken-gyoza.jpg",
+      "isPopular": true
+    },
+    {
+      "id": "lime-cola",
+      "title": "Кола с лаймом",
+      "category": "Напитки",
+      "weight": "330 мл",
+      "price": 190,
+      "description": "Холодная кола со льдом и долькой свежего лайма.",
+      "image_url": "lime-cola.jpg",
+      "alcoholic": false,
+      "signature": false
+    },
+    {
+      "id": "chicken-katsu",
+      "title": "Карри кацу",
+      "category": "Горячее",
+      "weight": "380 г",
+      "price": 580,
+      "description": "Курица в панировке панко, пряный японский карри, рис и маринованный имбирь.",
+      "image_url": "chicken-katsu.jpg",
+      "isNew": true
+    },
+    {
+      "id": "lychee-martini",
+      "title": "Мартини личи",
+      "category": "Напитки",
+      "weight": "150 мл",
+      "price": 620,
+      "description": "Джин, сухой вермут, пюре личи и капля сока юдзу. Украшаем свежими плодами личи.",
+      "image_url": "lychee-martini.jpg",
+      "alcoholic": true,
+      "signature": true,
+      "isNew": true
+    },
+    {
+      "id": "sencha",
+      "title": "Чай сенча",
+      "category": "Напитки",
+      "weight": "400 мл",
+      "price": 240,
+      "description": "Японский зелёный чай с травяным ароматом и лёгкой терпкостью. Подаём горячим.",
+      "image_url": "sencha.jpg",
+      "alcoholic": false,
+      "signature": false
+    },
+    {
+      "id": "salmon-nigiri",
+      "title": "Нигири с лососем",
+      "category": "Закуски",
+      "weight": "150 г",
+      "price": 470,
+      "description": "Три нигири с лососем. Подаём с маринованным имбирём и васаби.",
+      "image_url": "salmon-nigiri.jpg"
+    }
+  ]
+}
