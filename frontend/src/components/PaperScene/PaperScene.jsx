@@ -44,12 +44,13 @@ function PaperDefinitions() {
         <stop offset=".85" stopColor="#ffe1a0" />
         <stop offset="1" stopColor="#ab7134" />
       </linearGradient>
-      <linearGradient id="paper-lantern-light">
-        <stop stopColor="#a1130a" />
-        <stop offset=".4" stopColor="#ff5b29" />
-        <stop offset=".75" stopColor="#df2610" />
-        <stop offset="1" stopColor="#94160e" />
-      </linearGradient>
+      <radialGradient id="paper-lantern-light" cy="52%" r="56%">
+        <stop stopColor="#fffbd2" />
+        <stop offset=".22" stopColor="#ffe48e" />
+        <stop offset=".48" stopColor="#ffab38" />
+        <stop offset=".75" stopColor="#f65319" />
+        <stop offset="1" stopColor="#ae1b0c" />
+      </radialGradient>
       <filter id="paper-shadow" colorInterpolationFilters="sRGB">
         <feDropShadow dx="4" dy="10" stdDeviation="9" floodColor="#100400" floodOpacity=".62" />
       </filter>
@@ -75,7 +76,7 @@ function PaperDefinitions() {
         <rect x="-12" y="-2" width="24" height="68" rx="3" fill="#512719" stroke="#dda255" />
         <rect x="-22" y="4" width="44" height="56" rx="19" fill="url(#paper-lantern-light)" stroke="#fb6d3b" strokeWidth=".8" />
         <path d="M-14 8Q0 12 14 8 M-20 15Q0 19 20 15 M-22 23Q0 28 22 23 M-22 31Q0 36 22 31 M-22 39Q0 44 22 39 M-20 47Q0 52 20 47 M-14 55Q0 59 14 55"
-          stroke="#57130d" opacity=".39" fill="none" />
+          stroke="#801a0c" opacity=".32" fill="none" />
         <path d="M-11 0H11 M-11 64H11" stroke="#ebbf65" strokeWidth="2" />
       </g>
     </defs>

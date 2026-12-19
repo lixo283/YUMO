@@ -1,5 +1,6 @@
-import { Link, Outlet, useMatch } from 'react-router'
+import { Link, Outlet } from 'react-router'
 import { useAuth } from '../../auth/AuthContext'
+import PaperScene from '../../components/PaperScene/PaperScene'
 import logo from '../../assets/images/logo-cream.svg'
 import styles from './GuestLayout.module.css'
 
@@ -17,11 +18,11 @@ function SessionContent() {
   return <Outlet />
 }
 
-export default function GuestLayout({ system = false }) {
-  const authClass = useMatch('/register') ? styles.registration : styles.auth
+export default function GuestLayout({ variant = 'auth' }) {
+  const system = variant === 'system'
 
   return (
-    <div className={system ? styles.page : `${styles.page} ${authClass}`}>
+    <div className={system ? styles.page : `${styles.page} ${styles[variant]}`}>
       <header className={styles.header}>
         <Link to="/" aria-label="YUMO — на главную">
           <img src={logo} alt="YUMO" width="135" />
@@ -31,6 +32,7 @@ export default function GuestLayout({ system = false }) {
         </Link>
       </header>
       <main className={system ? styles.content : styles.panel}>
+        {variant === 'paper' && <PaperScene />}
         {system ? <Outlet /> : <SessionContent />}
       </main>
     </div>

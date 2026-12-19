@@ -17,13 +17,15 @@ export default function App() {
     <>
       <Routes location={background ?? location}>
         <Route path="/" element={<HomePage quantities={quantities} setQuantities={setQuantities} />} />
-        <Route element={<GuestLayout />}>
+        <Route element={<GuestLayout variant="paper" />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+        </Route>
+        <Route element={<GuestLayout />}>
           <Route path="/account" element={<AccountPage />} />
         </Route>
         <Route path="/privacy" element={<PrivacyPage />} />
-        <Route element={<GuestLayout system />}>
+        <Route element={<GuestLayout variant="system" />}>
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
